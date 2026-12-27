@@ -13,7 +13,6 @@ WORKDIR /app
 
 COPY --from=build /workspace/backend/target/*.jar app.jar
 
-COPY data /app/data
 COPY reports /app/reports
 
 EXPOSE 8080
