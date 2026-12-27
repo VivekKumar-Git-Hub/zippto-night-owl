@@ -1,0 +1,29 @@
+source_file,source_column,raw_database_table,analytics_database_table,analytics_column,transformation
+orders.csv,order_id,raw.orders,raw.orders,order_id,Source-preserved unless a documented cleaning rule applies.
+orders.csv,customer_id,raw.orders,raw.orders,customer_id,Source-preserved unless a documented cleaning rule applies.
+orders.csv,store_id,raw.orders,raw.orders,store_id,Source-preserved unless a documented cleaning rule applies.
+orders.csv,rider_id,raw.orders,raw.orders,rider_id,Source-preserved unless a documented cleaning rule applies.
+orders.csv,city,raw.orders,raw.orders,city_raw,Preserve raw value; normalize to canonical city in cleaned analytics.
+orders.csv,created_at,raw.orders,raw.orders,created_at_raw,Preserve original; convert UTC to IST in cleaned analytics.
+orders.csv,source_system,raw.orders,raw.orders,source_system,Source-preserved unless a documented cleaning rule applies.
+orders.csv,status,raw.orders,raw.orders,status,Source-preserved unless a documented cleaning rule applies.
+orders.csv,gmv,raw.orders,raw.orders,gmv,Source-preserved unless a documented cleaning rule applies.
+orders.csv,discount,raw.orders,raw.orders,discount,Source-preserved unless a documented cleaning rule applies.
+orders.csv,delivery_fee,raw.orders,raw.orders,delivery_fee,Source-preserved unless a documented cleaning rule applies.
+orders.csv,promo_code,raw.orders,raw.orders,promo_code,Source-preserved unless a documented cleaning rule applies.
+orders.csv,promised_minutes,raw.orders,raw.orders,promised_minutes,Source-preserved unless a documented cleaning rule applies.
+orders.csv,delivered_minutes,raw.orders,raw.orders,delivered_minutes,Source-preserved unless a documented cleaning rule applies.
+orders.csv,is_test,raw.orders,raw.orders,is_test,Source-preserved unless a documented cleaning rule applies.
+customers.csv,customer_id,raw.customers,analytics.dim_customers,customer_id,Source-preserved unless a documented cleaning rule applies.
+customers.csv,city,raw.customers,analytics.dim_customers,city,Preserve raw value; normalize to canonical city in cleaned analytics.
+customers.csv,signup_date,raw.customers,analytics.dim_customers,signup_date,Source-preserved unless a documented cleaning rule applies.
+stores.csv,store_id,raw.stores,analytics.dim_stores,store_id,Source-preserved unless a documented cleaning rule applies.
+stores.csv,city,raw.stores,analytics.dim_stores,city,Preserve raw value; normalize to canonical city in cleaned analytics.
+stores.csv,night_enabled,raw.stores,analytics.dim_stores,night_enabled,Source-preserved unless a documented cleaning rule applies.
+riders.csv,rider_id,raw.riders,analytics.dim_riders,rider_id,Source-preserved unless a documented cleaning rule applies.
+riders.csv,city,raw.riders,analytics.dim_riders,city,Preserve raw value; normalize to canonical city in cleaned analytics.
+experiment_assignment.csv,customer_id,raw.experiment_assignment,analytics.dim_experiment_assignment,customer_id,Source-preserved unless a documented cleaning rule applies.
+experiment_assignment.csv,experiment_group,raw.experiment_assignment,analytics.dim_experiment_assignment,experiment_group,Source-preserved unless a documented cleaning rule applies.
+experiment_assignment.csv,assigned_at,raw.experiment_assignment,analytics.dim_experiment_assignment,assigned_at,Source-preserved unless a documented cleaning rule applies.
+cost_rider_by_hour.csv,hour,raw.cost_rider_by_hour,analytics.dim_rider_cost_by_hour,hour,Source-preserved unless a documented cleaning rule applies.
+cost_rider_by_hour.csv,rider_cost_per_order,raw.cost_rider_by_hour,analytics.dim_rider_cost_by_hour,rider_cost_per_order,Source-preserved unless a documented cleaning rule applies.

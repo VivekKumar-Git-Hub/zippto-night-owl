@@ -1,0 +1,141 @@
+question,metric,answer,unit,query_or_calculation
+1,Delivered orders after cleaning (all 16 weeks),316981,orders,"SELECT COUNT(*) AS delivered_orders
+FROM analytics.clean_orders_delivered;"
+2,"Net GMV by city since launch, ranked","Bengaluru: INR 32,123,771.74; Mumbai: INR 29,164,027.49; Gurugram: INR 17,017,372.66; Hyderabad: INR 16,815,852.52",INR,"WITH refund_by_parent AS (
+    SELECT parent_order_id, SUM(refund_gmv) AS refund_gmv
+    FROM analytics.clean_orders_refunds
+    GROUP BY parent_order_id
+)
+SELECT o.city, SUM(o.gmv) + COALESCE(SUM(r.refund_gmv), 0) AS net_gmv
+FROM analytics.clean_orders_delivered o
+LEFT JOIN refund_by_parent r
+    ON r.parent_order_id = o.order_id
+WHERE o.order_date >= :launch_date
+GROUP BY o.city
+ORDER BY net_gmv DESC;"
+3,Night share of delivered orders since launch,16.890390615106547,%,"SELECT
+    100.0 * COUNT(*) FILTER (WHERE is_night) / NULLIF(COUNT(*), 0) AS night_order_share_pct
+FROM analytics.clean_orders_delivered
+WHERE order_date >= :launch_date;"
+4,Average GMV / AOV by night and day since launch,Night: INR 475.08; Day: INR 575.30,INR,"SELECT CASE WHEN is_night THEN 'Night' ELSE 'Day' END AS segment,
+       AVG(gmv) AS average_order_value
+FROM analytics.clean_orders_delivered
+WHERE order_date >= :launch_date
+GROUP BY is_night
+ORDER BY is_night DESC;"
+5,On-time rate by night and day since launch,Night: 80.31%; Day: 66.58%,%,"SELECT CASE WHEN is_night THEN 'Night' ELSE 'Day' END AS segment,
+       100.0 * AVG((delivered_minutes <= promised_minutes)::INT) AS on_time_pct
+FROM analytics.clean_orders_delivered
+WHERE order_date >= :launch_date
+GROUP BY is_night
+ORDER BY is_night DESC;"
+6,Contribution margin per delivered order by night and day,Night: INR -24.36; Day: INR 94.88,INR/order,"WITH night_fixed AS (
+    SELECT COALESCE(SUM(fixed_store_cost), 0) AS fixed_cost
+    FROM analytics.clean_store_nights
+    WHERE night_date >= :launch_date
+),
+order_contribution AS (
+    SELECT
+        CASE WHEN o.is_night THEN 'Night' ELSE 'Day' END AS segment,
+        o.order_id,
+        o.gmv,
+        o.discount,
+        o.delivery_fee,
+        o.rider_cost,
+        o.packaging_cost,
+        COALESCE(SUM(r.refund_gmv), 0) AS refund_gmv,
+        o.is_night
+    FROM analytics.clean_orders_delivered o
+    LEFT JOIN analytics.clean_orders_refunds r
+        ON r.parent_order_id = o.order_id
+    WHERE o.order_date >= :launch_date
+    GROUP BY o.order_id
+)
+SELECT
+    segment,
+    COUNT(*) AS delivered_orders,
+    (
+        SUM(0.22 * (gmv - discount + refund_gmv) + delivery_fee
+            - rider_cost - packaging_cost)
+        - CASE WHEN segment = 'Night' THEN (SELECT fixed_cost FROM night_fixed) ELSE 0 END
+    ) / NULLIF(COUNT(*), 0) AS contribution_margin_per_order
+FROM order_contribution
+GROUP BY segment
+ORDER BY segment;"
+7,City with the most negative contribution margin per night order,Hyderabad,city,"with the lowest fixed-cost-adjusted contribution per night order.
+WITH night_city AS (
+    SELECT city, COUNT(*) AS order_count,
+           SUM(variable_contribution) AS variable_contribution
+    FROM analytics.clean_orders_delivered
+    WHERE order_date >= :launch_date AND is_night
+    GROUP BY city
+),
+fixed_city AS (
+    SELECT city, SUM(fixed_store_cost) AS fixed_store_cost
+    FROM analytics.clean_store_nights
+    WHERE night_date >= :launch_date
+    GROUP BY city
+)
+SELECT n.city,
+       (n.variable_contribution - COALESCE(f.fixed_store_cost, 0))
+           / NULLIF(n.order_count, 0) AS contribution_per_night_order
+FROM night_city n
+LEFT JOIN fixed_city f ON f.city = n.city
+ORDER BY contribution_per_night_order
+LIMIT 1;"
+8,Night repeat rate among night customers since launch,85.71587867975022,%,"with at least one night order.
+WITH per_customer AS (
+    SELECT customer_id, COUNT(*) AS night_orders
+    FROM analytics.clean_orders_delivered
+    WHERE order_date >= :launch_date AND is_night
+    GROUP BY customer_id
+)
+SELECT 100.0 * COUNT(*) FILTER (WHERE night_orders >= 2)
+       / NULLIF(COUNT(*), 0) AS night_repeat_rate_pct
+FROM per_customer;"
+9,Refunded GMV as a share of delivered GMV by night and day,Night: 2.72%; Day: 1.81%,%,"WITH refund_by_parent AS (
+    SELECT parent_order_id, SUM(refund_gmv) AS refund_gmv
+    FROM analytics.clean_orders_refunds
+    GROUP BY parent_order_id
+)
+SELECT CASE WHEN o.is_night THEN 'Night' ELSE 'Day' END AS segment,
+       100.0 * ABS(COALESCE(SUM(r.refund_gmv), 0))
+       / NULLIF(SUM(o.gmv), 0) AS refund_rate_pct
+FROM analytics.clean_orders_delivered o
+LEFT JOIN refund_by_parent r
+    ON r.parent_order_id = o.order_id
+WHERE o.order_date >= :launch_date
+GROUP BY o.is_night
+ORDER BY o.is_night DESC;"
+10,Duplicate order rows removed,3702,rows,"SELECT COUNT(*) - COUNT(DISTINCT (order_id, status)) AS duplicate_rows_removed
+FROM raw.orders;"
+11,Raw rows with UTC-stamped timestamps,102224,rows,"with Z (UTC).
+SELECT COUNT(*) AS utc_timestamp_rows
+FROM raw.orders
+WHERE RIGHT(created_at_raw, 1) = 'Z';"
+12,Night orders per assigned user and free-delivery lift,Free delivery: 0.7467; control: 0.6501; lift: 14.85%,orders/user; %,"WITH user_orders AS (
+    SELECT customer_id, COUNT(*) AS night_orders
+    FROM analytics.clean_orders_delivered
+    WHERE order_date >= :launch_date AND is_night
+    GROUP BY customer_id
+),
+group_means AS (
+    SELECT a.experiment_group,
+           AVG(COALESCE(o.night_orders, 0)) AS night_orders_per_assigned_user,
+           COUNT(*) AS assigned_users
+    FROM analytics.dim_experiment_assignment a
+    LEFT JOIN user_orders o ON o.customer_id = a.customer_id
+    GROUP BY a.experiment_group
+)
+SELECT
+    MAX(night_orders_per_assigned_user)
+        FILTER (WHERE experiment_group = 'free_delivery') AS free_delivery_orders_per_user,
+    MAX(night_orders_per_assigned_user)
+        FILTER (WHERE experiment_group = 'control') AS control_orders_per_user,
+    100.0 * (
+        MAX(night_orders_per_assigned_user)
+            FILTER (WHERE experiment_group = 'free_delivery')
+        / NULLIF(MAX(night_orders_per_assigned_user)
+            FILTER (WHERE experiment_group = 'control'), 0) - 1
+    ) AS relative_lift_pct
+FROM group_means;"

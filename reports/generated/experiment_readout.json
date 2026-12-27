@@ -1,0 +1,283 @@
+{
+  "assigned_users": 42000,
+  "group_sizes": {
+    "free_delivery": 21098,
+    "control": 20902
+  },
+  "randomization_unit": "customer_id (one assignment row per customer)",
+  "baseline_balance": {
+    "city_by_group_counts": {
+      "Bengaluru": {
+        "free_delivery": 7255,
+        "control": 7119
+      },
+      "Gurugram": {
+        "free_delivery": 3729,
+        "control": 3798
+      },
+      "Hyderabad": {
+        "free_delivery": 3727,
+        "control": 3731
+      },
+      "Mumbai": {
+        "free_delivery": 6387,
+        "control": 6254
+      }
+    },
+    "city_chi_square": {
+      "statistic": 2.4061572696258606,
+      "degrees_freedom": 3,
+      "p_value": 0.49248947810412347
+    },
+    "customer_signup_age_days_at_assignment": {
+      "treatment_n": 21098,
+      "control_n": 20902,
+      "treatment_mean": 253.61716750402883,
+      "control_mean": 256.56879724428285,
+      "difference": -2.9516297402540204,
+      "ci95_lower": -5.161402926572066,
+      "ci95_upper": -0.7418565539359752,
+      "p_value": 0.00884704970919768,
+      "degrees_freedom": 41989.617749401805
+    }
+  },
+  "unknown_assigned_customers_without_any_clean_delivered_order": 1666,
+  "prelaunch_delivered_orders_per_user": {
+    "free_delivery": 3.40757417764717,
+    "control": 3.4141230504257964,
+    "difference_and_welch_test": {
+      "treatment_n": 21098,
+      "control_n": 20902,
+      "treatment_mean": 3.40757417764717,
+      "control_mean": 3.4141230504257964,
+      "difference": -0.006548872778626258,
+      "ci95_lower": -0.0648290719398331,
+      "ci95_upper": 0.051731326382580586,
+      "p_value": 0.8256813902954209,
+      "degrees_freedom": 41974.09950101205
+    }
+  },
+  "outcomes_per_assigned_user": {
+    "night_orders": {
+      "treatment_n": 21098,
+      "control_n": 20902,
+      "treatment_mean": 0.74670584889563,
+      "control_mean": 0.6501291742416994,
+      "difference": 0.0965766746539306,
+      "ci95_lower": 0.06696001601422705,
+      "ci95_upper": 0.12619333329363416,
+      "p_value": 1.6609750493178304e-10,
+      "degrees_freedom": 41543.08308187058,
+      "relative_lift_pct": 14.854997818945147
+    },
+    "night_converter": {
+      "treatment_n": 21098,
+      "control_n": 20902,
+      "treatment_mean": 0.21528106929566784,
+      "control_mean": 0.2117500717634676,
+      "difference": 0.0035309975322002363,
+      "ci95_lower": -0.004307462219870004,
+      "ci95_upper": 0.011369457284270476,
+      "p_value": 0.3772780318304537,
+      "degrees_freedom": 41997.539940266826,
+      "relative_lift_pct": 1.6675307369645065
+    },
+    "night_gmv": {
+      "treatment_n": 21098,
+      "control_n": 20902,
+      "treatment_mean": 355.0854682908332,
+      "control_mean": 308.5140680317673,
+      "difference": 46.57140025906591,
+      "ci95_lower": 32.03056105886512,
+      "ci95_upper": 61.1122394592667,
+      "p_value": 3.473284514697172e-10,
+      "degrees_freedom": 41529.08092632966,
+      "relative_lift_pct": 15.095389508873392
+    },
+    "night_variable_contribution": {
+      "treatment_n": 21098,
+      "control_n": 20902,
+      "treatment_mean": 25.708060384870603,
+      "control_mean": 38.44217255764999,
+      "difference": -12.734112172779387,
+      "ci95_lower": -14.346891615063361,
+      "ci95_upper": -11.121332730495412,
+      "p_value": 7.309177029119135e-54,
+      "degrees_freedom": 38906.76178796638,
+      "relative_lift_pct": -33.12537072061319
+    },
+    "night_aov_among_converters": {
+      "treatment_n": 4542,
+      "control_n": 4426,
+      "treatment_mean": 473.89300512317925,
+      "control_mean": 474.33802610329616,
+      "difference": -0.44502098011690805,
+      "ci95_lower": -6.44798170561656,
+      "ci95_upper": 5.557939745382744,
+      "p_value": 0.8844623442198325,
+      "degrees_freedom": 8878.92988909074,
+      "relative_lift_pct": -0.0938193768213691
+    }
+  },
+  "overall_business_outcomes_per_assigned_user": {
+    "converter": {
+      "treatment_n": 21098,
+      "control_n": 20902,
+      "treatment_mean": 0.894966347521092,
+      "control_mean": 0.8945555449239307,
+      "difference": 0.0004108025971613083,
+      "ci95_lower": -0.005459015661098282,
+      "ci95_upper": 0.006280620855420899,
+      "p_value": 0.8908945853580181,
+      "degrees_freedom": 41992.86695263392,
+      "relative_lift_pct": 0.045922536559350746
+    },
+    "delivered_orders": {
+      "treatment_n": 21098,
+      "control_n": 20902,
+      "treatment_mean": 4.200635131292065,
+      "control_mean": 4.071428571428571,
+      "difference": 0.12920655986349416,
+      "ci95_lower": 0.0635283796717526,
+      "ci95_upper": 0.19488474005523573,
+      "p_value": 0.0001154837292680884,
+      "degrees_freedom": 41930.567596052715,
+      "relative_lift_pct": 3.173494452787584
+    },
+    "daytime_orders": {
+      "treatment_n": 21098,
+      "control_n": 20902,
+      "treatment_mean": 3.4539292823964356,
+      "control_mean": 3.421299397186872,
+      "difference": 0.03262988520956345,
+      "ci95_lower": -0.02597754694935544,
+      "ci95_upper": 0.09123731736848234,
+      "p_value": 0.27517003059027645,
+      "degrees_freedom": 41982.62407371967,
+      "relative_lift_pct": 0.9537278507806946
+    },
+    "average_order_value": {
+      "treatment_n": 18882,
+      "control_n": 18698,
+      "treatment_mean": 563.1214046760496,
+      "control_mean": 560.7463727832558,
+      "difference": 2.3750318927937997,
+      "ci95_lower": -1.0100180783271613,
+      "ci95_upper": 5.760081863914761,
+      "p_value": 0.16907707893665497,
+      "degrees_freedom": 37572.442040484966,
+      "relative_lift_pct": 0.423548329168022
+    },
+    "contribution_before_fixed": {
+      "treatment_n": 21098,
+      "control_n": 20902,
+      "treatment_mean": 354.3652692956678,
+      "control_mean": 362.1179815998469,
+      "difference": -7.752712304179113,
+      "ci95_lower": -13.934194230282742,
+      "ci95_upper": -1.5712303780754846,
+      "p_value": 0.013966564964229237,
+      "degrees_freedom": 41997.67542340847,
+      "relative_lift_pct": -2.140935468028249
+    }
+  },
+  "weekly_night_orders_per_assigned_user": [
+    {
+      "week_since_launch": 1,
+      "free_delivery_users": 21098,
+      "control_users": 20902,
+      "free_delivery_night_orders_per_user": 0.10839890036970329,
+      "control_night_orders_per_user": 0.07937039517749497,
+      "difference_orders_per_user": 0.029028505192208315,
+      "relative_lift_pct": 36.57346687929706,
+      "ci95_lower_orders_per_user": 0.022236390904423992,
+      "ci95_upper_orders_per_user": 0.035820619479992634,
+      "p_value": 5.607615646672869e-17
+    },
+    {
+      "week_since_launch": 2,
+      "free_delivery_users": 21098,
+      "control_users": 20902,
+      "free_delivery_night_orders_per_user": 0.10034126457484122,
+      "control_night_orders_per_user": 0.07889197206008994,
+      "difference_orders_per_user": 0.021449292514751278,
+      "relative_lift_pct": 27.188181451990978,
+      "ci95_lower_orders_per_user": 0.014908988922082637,
+      "ci95_upper_orders_per_user": 0.02798959610741992,
+      "p_value": 1.3070874715807519e-10
+    },
+    {
+      "week_since_launch": 3,
+      "free_delivery_users": 21098,
+      "control_users": 20902,
+      "free_delivery_night_orders_per_user": 0.09536448952507347,
+      "control_night_orders_per_user": 0.08511147258635537,
+      "difference_orders_per_user": 0.010253016938718093,
+      "relative_lift_pct": 12.046574483028971,
+      "ci95_lower_orders_per_user": 0.0036518416095295504,
+      "ci95_upper_orders_per_user": 0.016854192267906635,
+      "p_value": 0.0023334775088516605
+    },
+    {
+      "week_since_launch": 4,
+      "free_delivery_users": 21098,
+      "control_users": 20902,
+      "free_delivery_night_orders_per_user": 0.09043511233292255,
+      "control_night_orders_per_user": 0.07903549899531145,
+      "difference_orders_per_user": 0.011399613337611095,
+      "relative_lift_pct": 14.423409078858773,
+      "ci95_lower_orders_per_user": 0.005113977438739535,
+      "ci95_upper_orders_per_user": 0.017685249236482653,
+      "p_value": 0.000378844750404076
+    },
+    {
+      "week_since_launch": 5,
+      "free_delivery_users": 21098,
+      "control_users": 20902,
+      "free_delivery_night_orders_per_user": 0.08830220874016495,
+      "control_night_orders_per_user": 0.08013587216534303,
+      "difference_orders_per_user": 0.008166336574821922,
+      "relative_lift_pct": 10.190612960413592,
+      "ci95_lower_orders_per_user": 0.001853485489126918,
+      "ci95_upper_orders_per_user": 0.014479187660516927,
+      "p_value": 0.011232530703895929
+    },
+    {
+      "week_since_launch": 6,
+      "free_delivery_users": 21098,
+      "control_users": 20902,
+      "free_delivery_night_orders_per_user": 0.09166745663096028,
+      "control_night_orders_per_user": 0.08147545689407712,
+      "difference_orders_per_user": 0.010191999736883159,
+      "relative_lift_pct": 12.509288226678317,
+      "ci95_lower_orders_per_user": 0.0038111110114219587,
+      "ci95_upper_orders_per_user": 0.016572888462344358,
+      "p_value": 0.0017452125101610958
+    },
+    {
+      "week_since_launch": 7,
+      "free_delivery_users": 21098,
+      "control_users": 20902,
+      "free_delivery_night_orders_per_user": 0.08797042373684709,
+      "control_night_orders_per_user": 0.08185819538800115,
+      "difference_orders_per_user": 0.006112228348845936,
+      "relative_lift_pct": 7.46684961704136,
+      "ci95_lower_orders_per_user": -0.00030565917353204703,
+      "ci95_upper_orders_per_user": 0.012530115871223917,
+      "p_value": 0.06195433040707563
+    },
+    {
+      "week_since_launch": 8,
+      "free_delivery_users": 21098,
+      "control_users": 20902,
+      "free_delivery_night_orders_per_user": 0.08422599298511707,
+      "control_night_orders_per_user": 0.08425031097502632,
+      "difference_orders_per_user": -2.4317989909247717e-05,
+      "relative_lift_pct": -0.02886397643856453,
+      "ci95_lower_orders_per_user": -0.006316741809527704,
+      "ci95_upper_orders_per_user": 0.006268105829709209,
+      "p_value": 0.9939562896733346
+    }
+  ],
+  "interpretation_note": "Welch tests and intervals use assigned customers as independent units. Contribution is variable contribution before fixed store-night costs, which are common operating costs rather than customer-level treatment costs."
+}

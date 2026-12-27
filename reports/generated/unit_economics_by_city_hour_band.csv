@@ -1,0 +1,13 @@
+city,hour_band,delivered_orders,gmv_inr,refund_gmv_inr,net_revenue_inr,rider_cost_inr,packaging_cost_inr,variable_contribution_inr,variable_contribution_per_order_inr,night_store_cost_inr,note
+Bengaluru,00-03 night,10070,4806626.25,-133805.16,1122497.142,584060.0,70490.0,467947.142,46.46942820258192,515200.0,Store costs shown at city-night level; variable margin excludes fixed store cost.
+Bengaluru,06-21 day,43722,25134627.09,-457917.07,5972515.3432,1486548.0,306054.0,4179913.3432,95.60206173551073,0.0,Store costs shown at city-night level; variable margin excludes fixed store cost.
+Bengaluru,22-23 late,4957,2827675.36,-53434.73,671577.6238000001,208194.0,34699.0,428684.6238,86.48065842243292,0.0,Store costs shown at city-night level; variable margin excludes fixed store cost.
+Gurugram,00-03 night,5239,2469618.56,-67463.41,575513.098,303862.0,36673.0,234978.098,44.85170795953426,515200.0,Store costs shown at city-night level; variable margin excludes fixed store cost.
+Gurugram,06-21 day,23159,13378362.54,-242824.96,3176223.3992,787406.0,162113.0,2226704.3992,96.14855560257351,0.0,Store costs shown at city-night level; variable margin excludes fixed store cost.
+Gurugram,22-23 late,2611,1503685.82,-24005.89,358333.938,109662.0,18277.0,230394.938,88.24011413251627,0.0,Store costs shown at city-night level; variable margin excludes fixed store cost.
+Hyderabad,00-03 night,5061,2420228.8,-58201.1,567464.5836,293538.0,35427.0,238499.5836,47.12499181979846,515200.0,Store costs shown at city-night level; variable margin excludes fixed store cost.
+Hyderabad,06-21 day,23025,13226254.22,-233383.82,3143989.951,782850.0,161175.0,2199964.951,95.54679483170466,0.0,Store costs shown at city-night level; variable margin excludes fixed store cost.
+Hyderabad,22-23 late,2556,1486536.8,-25582.38,353155.4922,107352.0,17892.0,227911.4922,89.16725046948358,0.0,Store costs shown at city-night level; variable margin excludes fixed store cost.
+Mumbai,00-03 night,8973,4243680.65,-119528.61,987727.1252,520434.0,62811.0,404482.1252,45.07769142984509,515200.0,Store costs shown at city-night level; variable margin excludes fixed store cost.
+Mumbai,06-21 day,39821,22890185.01,-413881.84,5440457.865,1353914.0,278747.0,3807796.865,95.62283380628313,0.0,Store costs shown at city-night level; variable margin excludes fixed store cost.
+Mumbai,22-23 late,4532,2616324.34,-52752.06,620178.9418,190344.0,31724.0,398110.94180000003,87.84442669902913,0.0,Store costs shown at city-night level; variable margin excludes fixed store cost.

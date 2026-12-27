@@ -1,0 +1,75 @@
+{
+  "raw_rows": 340249,
+  "raw_status_counts": {
+    "CANCELLED": 8793,
+    "DELIVERED": 321328,
+    "REFUNDED": 10128
+  },
+  "raw_utc_timestamp_rows": 102224,
+  "invalid_timestamp_rows": 0,
+  "source_timestamp_convention_mismatches": 0,
+  "raw_exact_duplicate_rows": 1133,
+  "duplicate_rows_removed_by_order_id_and_status": 3702,
+  "duplicate_rows_removed_by_status": {
+    "CANCELLED": 102,
+    "DELIVERED": 3477,
+    "REFUNDED": 123
+  },
+  "raw_test_rows": 917,
+  "unique_test_rows_excluded_after_dedup": 900,
+  "test_rows_excluded_by_status": {
+    "CANCELLED": 30,
+    "DELIVERED": 870
+  },
+  "status_counts_after_dedup": {
+    "CANCELLED": 8691,
+    "DELIVERED": 317851,
+    "REFUNDED": 10005
+  },
+  "status_counts_after_test_exclusion": {
+    "CANCELLED": 8661,
+    "DELIVERED": 316981,
+    "REFUNDED": 10005
+  },
+  "canonical_utc_rows_after_dedup": 100367,
+  "canonical_utc_rows_after_test_exclusion": 100118,
+  "missing_identifiers_in_raw": {
+    "order_id": 0,
+    "customer_id": 0,
+    "store_id": 0,
+    "rider_id": 0,
+    "city": 0
+  },
+  "city_alias_rows_normalized": 102359,
+  "raw_city_spelling_counts": {
+    "BLR": 11501,
+    "Bangalore": 11578,
+    "Bengaluru": 80300,
+    "Bombay": 15687,
+    "Gurgaon": 9228,
+    "Gurugram": 42640,
+    "Hyd": 9035,
+    "Hyderabad": 42111,
+    "Mumbai": 72839,
+    "bengaluru ": 11624,
+    "gurugram": 9088,
+    "hyderabad ": 9041,
+    "mumbai": 15577
+  },
+  "normalized_city_counts_after_standardization": {
+    "Bengaluru": 115003,
+    "Gurugram": 60956,
+    "Hyderabad": 60187,
+    "Mumbai": 104103
+  },
+  "cleaned_unique_rows_including_tests": 336547,
+  "cleaned_non_test_delivered_all_weeks": 316981,
+  "cleaned_non_test_refund_rows_all_weeks": 10005,
+  "cleaned_non_test_cancelled_all_weeks": 8661,
+  "refund_parent_orders_not_found": 0,
+  "launch_date_ist": "2026-09-28",
+  "last_valid_order_date_ist": "2026-11-22",
+  "night_store_nights_in_scope": 896,
+  "night_store_nights_with_zero_delivered_orders": 0,
+  "night_store_fixed_cost_total_inr": 2060800.0
+}

@@ -1,0 +1,5 @@
+week_since_launch,forecast_night_orders,prediction_interval_95_lower,prediction_interval_95_upper,model
+9,3435.642857142857,3161.724940852186,3709.5607734335276,OLS linear trend on weekly delivered night-order counts
+10,3384.035714285714,3090.5280785205887,3677.5433500508398,OLS linear trend on weekly delivered night-order counts
+11,3332.428571428571,3017.0152218104445,3647.8419210466977,OLS linear trend on weekly delivered night-order counts
+12,3280.8214285714284,2941.634796376553,3620.008060766304,OLS linear trend on weekly delivered night-order counts

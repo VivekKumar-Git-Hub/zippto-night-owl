@@ -1,0 +1,29 @@
+source_file,sheet_or_table_purpose,column_name,inferred_type,description,primary_key,foreign_key,missing_values,duplicate_column_values,quality_observation
+orders.csv,Order event fact table,order_id,object,Order event identifier; refund events use a -R suffix.,,,0,3702,Check source-specific formatting and business constraints.
+orders.csv,Order event fact table,customer_id,object,Customer who placed the order or owns the refund.,,customers.csv.customer_id,0,299846,Check source-specific formatting and business constraints.
+orders.csv,Order event fact table,store_id,object,Store fulfilling the order.,,stores.csv.store_id,0,340221,Check source-specific formatting and business constraints.
+orders.csv,Order event fact table,rider_id,object,Rider assigned to the order.,,riders.csv.rider_id,0,340009,Check source-specific formatting and business constraints.
+orders.csv,Order event fact table,city,object,City as provided by source; normalize documented aliases for analytics.,,,0,340236,Check source-specific formatting and business constraints.
+orders.csv,Order event fact table,created_at,object,Source timestamp; Z-suffixed values are UTC and naive app values are IST.,,,0,7179,Check source-specific formatting and business constraints.
+orders.csv,Order event fact table,source_system,object,Origin system; observed legacy_pos timestamps use UTC.,,,0,340247,Check source-specific formatting and business constraints.
+orders.csv,Order event fact table,status,object,"Order event status: DELIVERED, REFUNDED, or CANCELLED.",,,0,340246,Check source-specific formatting and business constraints.
+orders.csv,Order event fact table,gmv,float64,Gross merchandise value; negative on REFUNDED event rows.,,,0,235007,Check source-specific formatting and business constraints.
+orders.csv,Order event fact table,discount,float64,Order discount amount.,,,0,335129,Check source-specific formatting and business constraints.
+orders.csv,Order event fact table,delivery_fee,float64,Delivery fee collected.,,,0,340246,Check source-specific formatting and business constraints.
+orders.csv,Order event fact table,promo_code,object,"Promotion code, if present.",,,280899,340246,Nulls present
+orders.csv,Order event fact table,promised_minutes,int64,Promised delivery time in minutes.,,,0,340247,Check source-specific formatting and business constraints.
+orders.csv,Order event fact table,delivered_minutes,float64,Actual delivery duration in minutes; null when not delivered.,,,18921,340224,Nulls present
+orders.csv,Order event fact table,is_test,bool,Source-provided test-order flag.,,,0,340247,Check source-specific formatting and business constraints.
+customers.csv,Customer dimension,customer_id,object,Customer who placed the order or owns the refund.,customer_id,,0,0,Check source-specific formatting and business constraints.
+customers.csv,Customer dimension,city,object,City as provided by source; normalize documented aliases for analytics.,,,0,41996,Check source-specific formatting and business constraints.
+customers.csv,Customer dimension,signup_date,object,Customer signup date.,,,0,41600,Check source-specific formatting and business constraints.
+stores.csv,Store dimension,store_id,object,Store fulfilling the order.,store_id,,0,0,Check source-specific formatting and business constraints.
+stores.csv,Store dimension,city,object,City as provided by source; normalize documented aliases for analytics.,,,0,24,Check source-specific formatting and business constraints.
+stores.csv,Store dimension,night_enabled,bool,Whether the store participates in night service.,,,0,26,Check source-specific formatting and business constraints.
+riders.csv,Rider dimension,rider_id,object,Rider assigned to the order.,rider_id,,0,0,Check source-specific formatting and business constraints.
+riders.csv,Rider dimension,city,object,City as provided by source; normalize documented aliases for analytics.,,,0,236,Check source-specific formatting and business constraints.
+experiment_assignment.csv,Customer-level randomized assignment,customer_id,object,Customer who placed the order or owns the refund.,,customers.csv.customer_id,0,0,Check source-specific formatting and business constraints.
+experiment_assignment.csv,Customer-level randomized assignment,experiment_group,object,Randomly assigned group: free_delivery or control.,,,0,41998,Check source-specific formatting and business constraints.
+experiment_assignment.csv,Customer-level randomized assignment,assigned_at,object,Date of experiment assignment.,,,0,41999,Check source-specific formatting and business constraints.
+cost_rider_by_hour.csv,Hourly rider operating cost,hour,int64,"Local order hour, 0 through 23.",hour,,0,0,Check source-specific formatting and business constraints.
+cost_rider_by_hour.csv,Hourly rider operating cost,rider_cost_per_order,float64,Rider cost assigned to orders in the given hour.,,,0,21,Check source-specific formatting and business constraints.

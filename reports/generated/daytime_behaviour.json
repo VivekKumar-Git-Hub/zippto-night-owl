@@ -1,0 +1,17 @@
+{
+  "cohort_definition": "Customers with at least one delivered night order since launch versus customers with no delivered night order since launch, among all customers in customers.csv.",
+  "night_customer_count": 8968,
+  "other_customer_count": 33032,
+  "day_orders_per_customer": {
+    "treatment_n": 8968,
+    "control_n": 33032,
+    "treatment_mean": 3.4391168599464765,
+    "control_mean": 3.437303221118915,
+    "difference": 0.001813638827561359,
+    "ci95_lower": -0.06944297812014502,
+    "ci95_upper": 0.07307025577526774,
+    "p_value": 0.9602110190431954,
+    "degrees_freedom": 14284.572225088028
+  },
+  "interpretation_note": "This is a descriptive cohort comparison; the night-order cohort is selected using post-launch behavior and is not a causal effect of night ordering."
+}
