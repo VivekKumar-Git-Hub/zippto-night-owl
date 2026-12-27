@@ -45,6 +45,15 @@ npm --prefix frontend run dev
 
 Open `http://localhost:5173`. Swagger UI is at `http://localhost:8080/api/docs`; health is at `http://localhost:8080/api/health`.
 
+## Vercel and Render
+
+Set these deployment environment variables:
+
+- Render: `ZIPPTO_FRONTEND_ORIGIN=https://zippto-night-owl-n9b4.vercel.app`
+- Vercel (Production): `VITE_API_BASE_URL=https://zippto-night-owl-gsa5.onrender.com`
+
+The frontend reads `VITE_API_BASE_URL` when Vite builds the production bundle. Leave it unset for local development to keep using the Vite `/api` proxy to `http://localhost:8080`. Render CORS also continues to allow `http://localhost:5173`.
+
 ## PostgreSQL initialization and safe ingestion
 
 Start PostgreSQL 16 (Docker Compose is provided):

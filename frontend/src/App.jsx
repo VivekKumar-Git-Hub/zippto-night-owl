@@ -13,6 +13,10 @@ import {
   XAxis, YAxis,
 } from "recharts";
 
+const api = axios.create({
+  baseURL: import.meta.env.VITE_API_BASE_URL ?? "",
+});
+
 const cityOptions = ["Bengaluru", "Mumbai", "Gurugram", "Hyderabad"];
 const hourOptions = ["00-03 night", "04-05 early", "06-21 day", "22-23 late"];
 const navItems = [
@@ -57,19 +61,19 @@ function useAnalytics(filters) {
     setLoading(true);
     setError("");
     Promise.all([
-      axios.get("/api/dashboard/overview", { params: search, signal: controller.signal }),
-      axios.get("/api/dashboard/orders", { params: search, signal: controller.signal }),
-      axios.get("/api/dashboard/gmv", { params: search, signal: controller.signal }),
-      axios.get("/api/dashboard/margins", { params: search, signal: controller.signal }),
-      axios.get("/api/dashboard/city-margins", { params: search, signal: controller.signal }),
-      axios.get("/api/analytics/unit-economics", { signal: controller.signal }),
-      axios.get("/api/dashboard/customer-retention", { params: search, signal: controller.signal }),
-      axios.get("/api/experiment/summary", { signal: controller.signal }),
-      axios.get("/api/experiment/weekly-impact", { signal: controller.signal }),
-      axios.get("/api/forecast/night-demand", { signal: controller.signal }),
-      axios.get("/api/analytics/daytime-behaviour", { signal: controller.signal }),
-      axios.get("/api/analytics/data-quality", { signal: controller.signal }),
-      axios.get("/api/analytics/business-questions", { signal: controller.signal }),
+      api.get("/api/dashboard/overview", { params: search, signal: controller.signal }),
+      api.get("/api/dashboard/orders", { params: search, signal: controller.signal }),
+      api.get("/api/dashboard/gmv", { params: search, signal: controller.signal }),
+      api.get("/api/dashboard/margins", { params: search, signal: controller.signal }),
+      api.get("/api/dashboard/city-margins", { params: search, signal: controller.signal }),
+      api.get("/api/analytics/unit-economics", { signal: controller.signal }),
+      api.get("/api/dashboard/customer-retention", { params: search, signal: controller.signal }),
+      api.get("/api/experiment/summary", { signal: controller.signal }),
+      api.get("/api/experiment/weekly-impact", { signal: controller.signal }),
+      api.get("/api/forecast/night-demand", { signal: controller.signal }),
+      api.get("/api/analytics/daytime-behaviour", { signal: controller.signal }),
+      api.get("/api/analytics/data-quality", { signal: controller.signal }),
+      api.get("/api/analytics/business-questions", { signal: controller.signal }),
     ])
       .then((responses) => {
         setData({
@@ -420,7 +424,7 @@ function AskData() {
     setBusy(true);
     setError("");
     try {
-      const response = await axios.post("/api/ask-data", { question: value });
+      const response = await api.post("/api/ask-data", { question: value });
       setAnswer(response.data);
     } catch (cause) {
       setError(cause.response?.data?.message || "The analytics assistant could not answer.");
